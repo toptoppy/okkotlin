@@ -1,0 +1,107 @@
+:root {
+  color-scheme: light;
+  --ink: #1d2433;
+  --muted: #637083;
+  --paper: #fffdf8;
+  --panel: #f5efe3;
+  --line: #ded4c4;
+  --accent: #7c3aed;
+  --accent-soft: #ede9fe;
+  --good: #116b3a;
+  --bad: #a32121;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  line-height: 1.55;
+}
+
+main {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+}
+
+header {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1, h2, h3 {
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+
+h1 { font-size: clamp(2.1rem, 6vw, 4rem); }
+h2 { font-size: 1.45rem; margin-top: 36px; }
+h3 { font-size: 1.1rem; margin-top: 24px; }
+
+p, li { font-size: 1.05rem; }
+a { color: var(--accent); }
+
+code, pre, button {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+pre {
+  background: #202636;
+  color: #f7f3ea;
+  overflow-x: auto;
+  padding: 18px;
+  border-radius: 14px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.quiz button {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  margin: 6px 6px 0 0;
+  padding: 10px 14px;
+}
+
+.quiz button:hover { border-color: var(--accent); }
+.feedback { font-weight: 700; margin-top: 12px; }
+.feedback.good { color: var(--good); }
+.feedback.bad { color: var(--bad); }
+
+.callout {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 14px 18px;
+}
+
+@media print {
+  body { background: white; }
+  main { max-width: none; padding: 24px; }
+  .quiz { display: none; }
+  a::after { content: " (" attr(href) ")"; font-size: 0.85em; color: var(--muted); }
+}

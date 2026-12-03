@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kotlin First Program Reference</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Reference 0001</p>
+      <h1>Kotlin First Program</h1>
+      <p>A compact reference for reading and writing your first Kotlin program.</p>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Entry Point</h2>
+        <pre><code>fun main() {
+    println("Hello, Kotlin!")
+}</code></pre>
+        <p><code>main</code> is where a Kotlin program starts. <code>fun</code> declares a function.</p>
+      </div>
+
+      <div class="card">
+        <h2>Variables</h2>
+        <pre><code>val name = "Mary"
+var age = 20
+age = 21</code></pre>
+        <p>Use <code>val</code> by default. Use <code>var</code> only when the value must change.</p>
+      </div>
+
+      <div class="card">
+        <h2>String Templates</h2>
+        <pre><code>println("$name is $age")
+println("Next year: ${age + 1}")</code></pre>
+        <p>Use <code>$name</code> for a variable and <code>${...}</code> for an expression.</p>
+      </div>
+    </section>
+
+    <h2>Primary Sources</h2>
+    <p>See JetBrains' official <a href="https://kotlinlang.org/docs/kotlin-tour-hello-world.html">Hello world</a> and <a href="https://kotlinlang.org/docs/basic-syntax.html">Basic syntax overview</a>.</p>
+  </main>
+</body>
+</html>

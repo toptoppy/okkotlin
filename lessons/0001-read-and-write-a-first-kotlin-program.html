@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Read and Write a First Kotlin Program</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Lesson 0001 · Kotlin basics</p>
+      <h1>Read and Write a First Kotlin Program</h1>
+      <p>Goal: recognize the entry point, choose <code>val</code> or <code>var</code>, and print values using string templates.</p>
+    </header>
+
+    <section class="callout">
+      <p>This lesson supports the mission: learn Kotlin from basic to advanced by first making tiny programs readable and writable.</p>
+    </section>
+
+    <h2>1. Read This Program</h2>
+    <pre><code>fun main() {
+    val name = "Mary"
+    val age = 20
+    println("$name is $age years old")
+}</code></pre>
+
+    <p>According to JetBrains' official Kotlin tour, <code>fun</code> declares a function, <code>main()</code> is where the program starts, and <code>println()</code> prints a line of output. Kotlin variables are declared with <code>val</code> for read-only values and <code>var</code> for values that can be reassigned.</p>
+
+    <h2>2. The One Rule To Practice</h2>
+    <p>Default to <code>val</code>. Reach for <code>var</code> only when you need to assign a new value later.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Read-only</h3>
+        <pre><code>val score = 10</code></pre>
+        <p><code>score</code> cannot be reassigned.</p>
+      </div>
+      <div class="card">
+        <h3>Mutable</h3>
+        <pre><code>var score = 10
+score = 11</code></pre>
+        <p><code>score</code> can be reassigned.</p>
+      </div>
+    </div>
+
+    <h2>3. Try It</h2>
+    <p>Mentally complete this program so it prints <code>Ali has 3 books</code>.</p>
+    <pre><code>fun main() {
+    val name = "Ali"
+    val books = 3
+    // What line goes here?
+}</code></pre>
+
+    <section class="card quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Retrieval Check</h2>
+      <p>Choose the line that correctly prints the target output.</p>
+      <button data-correct="false">print("name has books")</button>
+      <button data-correct="true">println("$name has $books books")</button>
+      <button data-correct="false">println(name has books)</button>
+      <p class="feedback" id="feedback" role="status"></p>
+    </section>
+
+    <h2>4. Your Next Micro-task</h2>
+    <p>Write a program with your own name and one number. Print one sentence using a string template. Keep both variables as <code>val</code> unless you reassign one.</p>
+
+    <h2>Reference</h2>
+    <p>Keep <a href="../reference/0001-kotlin-first-program.html">Kotlin First Program Reference</a> open while practicing.</p>
+
+    <h2>Primary Source</h2>
+    <p>Read JetBrains' official <a href="https://kotlinlang.org/docs/kotlin-tour-hello-world.html">Hello world</a> page after this lesson. For a wider overview, use the official <a href="https://kotlinlang.org/docs/basic-syntax.html">Basic syntax overview</a>.</p>
+
+    <section class="callout">
+      <p>If any part feels unclear, ask the agent a follow-up question. Your next lesson should build from what you can retrieve from memory, not what merely looks familiar.</p>
+    </section>
+  </main>
+
+  <script>
+    const feedback = document.querySelector('#feedback');
+    document.querySelectorAll('.quiz button').forEach((button) => {
+      button.addEventListener('click', () => {
+        const correct = button.dataset.correct === 'true';
+        feedback.className = correct ? 'feedback good' : 'feedback bad';
+        feedback.textContent = correct
+          ? 'Correct. $name and $books insert variable values.'
+          : 'Try again. Remember: variables inside strings need $.';
+      });
+    });
+  </script>
+</body>
+</html>
